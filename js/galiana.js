@@ -1,7 +1,7 @@
 (() => {
   const slides = [
-    ['4.webp','Golf course'], ['0.webp','Accommodation'], ['3.webp','Pool'],
-    ['2.jpg','Spa'], ['1.webp','Gym']
+    ['4.webp','Golf course'], ['0.webp','Accommodation'], ['3-intro.webp','Pool'],
+    ['2-intro.webp','Spa'], ['1-intro.webp','Gym']
   ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let busy = false;

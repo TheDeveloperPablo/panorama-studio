@@ -3,11 +3,14 @@
   var w = d.clientWidth || window.innerWidth || 0;
   var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
 
+  var lastWidth, lastHeight;
   function setViewportTokens() {
     w = d.clientWidth || window.innerWidth || 0;
     h = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
-    if (w > 0) d.style.setProperty("--px-vw", w * 0.01 + "px");
-    if (h > 0) d.style.setProperty("--px-svh", h * 0.01 + "px");
+    if (w > 0 && w !== lastWidth) d.style.setProperty("--px-vw", w * 0.01 + "px");
+    if (h > 0 && h !== lastHeight) d.style.setProperty("--px-svh", h * 0.01 + "px");
+    lastWidth = w;
+    lastHeight = h;
   }
 
   var supportsSvh = false;
@@ -64,6 +67,8 @@
 
   window.__REALEVATE_SUPPORTS_SVH__ = supportsSvh;
 
+  // Share this coalesced listener with the SPA. Its own handler is a fallback.
+  window.__layoutViewportUnitsInit = true;
   var resizeFrame;
   function scheduleViewportUpdate() {
     if (resizeFrame) return;

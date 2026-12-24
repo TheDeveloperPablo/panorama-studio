@@ -5,7 +5,7 @@
 
   <base href="/panorama-studio/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="js/compat-bootstrap.js?v=ps34" integrity="sha384-UN+mdtHG1/UDjxZCqktG6/OljPjQ+nVl5WfBpjNHzNNGvLQBiOQ86OIr/FFwLPOr"></script>
+  <script src="js/compat-bootstrap.js?v=ps58" integrity="sha384-JWfje70UD3M4WTGunQDf9TBTD9at+AVlTSGeI2LOVRnjdzfRvpL86wtrrgeDU27o"></script>
   <title>SHA Spain · Costa Blanca | Panorama Studio</title>
   <meta name="description" content="A photography and film concept for SHA Spain, L’Alfàs del Pi, Spain by Panorama Studio.">
 
@@ -52,7 +52,9 @@
           <span class="selection-card__desc">Photography, film<br/>and 360° tours</span>
         </span>
         <span class="selection-card__cover" aria-hidden="true">
-          <img src="assets/panorama-lake.webp" alt="" loading="lazy" decoding="async">
+          <img data-selection-cover="assets/card-studio-768w.webp"
+            data-selection-srcset="assets/card-studio-480w.webp 480w, assets/card-studio-768w.webp 768w, assets/panorama-lake.webp 1440w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(32vw, 32svh), max(45vw, 34svh)" alt="" decoding="async">
         </span>
       </a>
       <a href="/panorama-studio/bythesea/" class="selection-card" data-category="by-the-sea">
@@ -62,7 +64,9 @@
           <span class="selection-card__desc">Wellness<br/>Alicante, Spain</span>
         </span>
         <span class="selection-card__cover" aria-hidden="true">
-          <img data-selection-cover="assets/sha-0.webp" alt="" decoding="async">
+          <img data-selection-cover="assets/card-sha-768w.webp"
+            data-selection-srcset="assets/card-sha-480w.webp 480w, assets/card-sha-768w.webp 768w, assets/card-sha-1200w.webp 1200w, assets/sha-0.webp 2000w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(32vw, 38svh), max(45vw, 40svh)" alt="" decoding="async">
         </span>
       </a>
       <a href="/panorama-studio/evergreen/" class="selection-card" data-category="evergreen">
@@ -72,7 +76,9 @@
           <span class="selection-card__desc">Golf Resort<br/>Valencia, Spain</span>
         </span>
         <span class="selection-card__cover" aria-hidden="true">
-          <img data-selection-cover="assets/galiana-principal.webp" alt="" decoding="async">
+          <img data-selection-cover="assets/card-galiana-768w.webp"
+            data-selection-srcset="assets/card-galiana-480w.webp 480w, assets/card-galiana-768w.webp 768w, assets/card-galiana-1200w.webp 1200w, assets/galiana-principal.webp 1800w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(32vw, 39svh), max(45vw, 41svh)" alt="" decoding="async">
         </span>
       </a>
       <a href="/panorama-studio/urbanliving/" class="selection-card" data-category="urban-living">
@@ -82,7 +88,9 @@
           <span class="selection-card__desc">Hotel<br/>Dénia, Spain</span>
         </span>
         <span class="selection-card__cover" aria-hidden="true">
-          <img data-selection-cover="assets/les-rotes-1.webp" alt="" decoding="async">
+          <img data-selection-cover="assets/card-rotes-768w.webp"
+            data-selection-srcset="assets/card-rotes-480w.webp 480w, assets/card-rotes-768w.webp 768w, assets/les-rotes-1.webp 1200w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(32vw, 27svh), max(45vw, 29svh)" alt="" decoding="async">
         </span>
       </a>
       <a href="/panorama-studio/raregems/" class="selection-card" data-category="rare-gems">
@@ -92,7 +100,9 @@
           <span class="selection-card__desc">Hotel &amp; Thai Spa<br/>Finestrat, Spain</span>
         </span>
         <span class="selection-card__cover" aria-hidden="true">
-          <img src="assets/asia-0.webp" alt="" loading="lazy" decoding="async">
+          <img data-selection-cover="assets/card-asia-768w.webp"
+            data-selection-srcset="assets/card-asia-480w.webp 480w, assets/card-asia-768w.webp 768w, assets/card-asia-1200w.webp 1200w, assets/asia-0.webp 1500w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(32vw, 27svh), max(45vw, 29svh)" alt="" decoding="async">
         </span>
       </a>
     </div>
@@ -235,7 +245,9 @@
         <div class="category-values">
           <article class="category-values__row">
             <figure class="category-values__figure">
-              <img src="assets/sha-3.webp" alt="Bedroom opening onto a terrace" loading="lazy" decoding="async">
+              <img src="assets/sha-3.webp"
+                srcset="assets/figure-sha-3-640w.webp 640w, assets/figure-sha-3-960w.webp 960w, assets/sha-3.webp 1440w"
+                sizes="(max-width: 650px) and (orientation: portrait) 85vw, (max-width: 1024px) 44vw, 31vw" alt="Bedroom opening onto a terrace" loading="lazy" decoding="async">
             </figure>
             <div class="category-values__copy">
               <h3 class="category-values__stat">First<br/>light</h3>
@@ -248,12 +260,16 @@
               <p class="category-values__desc">At water level, the windows double in the reflection. A slow tracking shot would follow the ripples across the glass.</p>
             </div>
             <figure class="category-values__figure">
-              <img src="assets/sha-4.webp" alt="Indoor pool beside tall windows" loading="lazy" decoding="async">
+              <img src="assets/sha-4.webp"
+                srcset="assets/figure-sha-4-640w.webp 640w, assets/figure-sha-4-960w.webp 960w, assets/sha-4.webp 1440w"
+                sizes="(max-width: 650px) and (orientation: portrait) 85vw, (max-width: 1024px) 44vw, 31vw" alt="Indoor pool beside tall windows" loading="lazy" decoding="async">
             </figure>
           </article>
           <article class="category-values__row">
             <figure class="category-values__figure">
-              <img src="assets/sha-5.webp" alt="Breakfast terrace in the trees" loading="lazy" decoding="async">
+              <img src="assets/sha-5.webp"
+                srcset="assets/figure-sha-5-640w.webp 640w, assets/figure-sha-5-960w.webp 960w, assets/sha-5.webp 1440w"
+                sizes="(max-width: 650px) and (orientation: portrait) 85vw, (max-width: 1024px) 44vw, 31vw" alt="Breakfast terrace in the trees" loading="lazy" decoding="async">
             </figure>
             <div class="category-values__copy end">
               <h3 class="category-values__stat">Open<br/>air</h3>
@@ -273,7 +289,9 @@
 
       <section class="category-parallax" aria-label="White villa and planted roof">
         <div class="category-parallax__viewport">
-          <img src="assets/sha-villa-hd.jpg" fetchpriority="low" alt="White villa and planted roof" loading="lazy" decoding="async">
+          <img src="assets/sha-villa-hd.jpg"
+            srcset="assets/sha-villa-1080w.webp 1080w, assets/sha-villa-1920w.webp 1920w, assets/sha-villa-2560w.webp 2560w, assets/sha-villa-4000w.webp 4000w"
+            sizes="(max-width: 650px) and (orientation: portrait) max(100vw, 123svh), max(100vw, 246svh)" fetchpriority="low" alt="White villa and planted roof" loading="lazy" decoding="async">
         </div>
       </section>
 
@@ -315,12 +333,12 @@
 
   </div>
 
-  <script defer src="js/galiana.js?v=ps34" integrity="sha384-Qj8U69EF1t6KoxGqrAQT5ui6jU5bsgbLJG1IjPD9+fjhmE10nAZPa05TPmwlS0hA"></script>
+  <script defer src="js/galiana.js?v=ps58" integrity="sha384-Rf+JLRGhiIl9J7bw/DdIGD4c/zTSxEsXCuqWlHPl+JxCEKApGLAFzfDveENYLU25"></script>
   <script src="js/gsap.min.js" defer integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS"></script>
   <script src="js/scrolltrigger.min.js" defer integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE"></script>
   <script src="js/splittext.min.js" defer integrity="sha384-mmbGmgvTd2/Ntx4U/98Kx1mIkwB49TU+EXsw6b/0m9B8ToglQPCJTlBTz3rFW76H"></script>
   <script src="slider-manifest.js?v=ps40" defer integrity="sha384-b9GFj2fFO6/oF8K+3BdZah/yDZ4JkgKuqkj13fMk/Cu+7RshhjxV543KaZNZ+75R"></script>
-  <script src="js/realevate-app.js?v=ps56" defer integrity="sha384-NU/LtH7k1edDXyC6uWm58nzj3yC82ivB/DuDCmzPZyvth7VKrKSd2PFWDMdJbmkg"></script>
+  <script src="js/realevate-app.js?v=ps58" defer integrity="sha384-sEkQwGjtwZfIc9VL7HAj67gpc7xdWPYCAdMam92FpPpM4DFWgekCm4xOpyEl2f7x"></script>
 
 
 </body>
