@@ -8,7 +8,7 @@
     w = d.clientWidth || window.innerWidth || 0;
     h = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
     if (w > 0 && w !== lastWidth) d.style.setProperty("--px-vw", w * 0.01 + "px");
-    if (h > 0 && h !== lastHeight) d.style.setProperty("--px-svh", h * 0.01 + "px");
+    if (!supportsSvh && h > 0 && h !== lastHeight) d.style.setProperty("--px-svh", h * 0.01 + "px");
     lastWidth = w;
     lastHeight = h;
   }
@@ -78,7 +78,7 @@
     });
   }
   window.addEventListener("resize", scheduleViewportUpdate);
-  if (window.visualViewport) {
+  if (!supportsSvh && window.visualViewport) {
     window.visualViewport.addEventListener("resize", scheduleViewportUpdate);
   }
 
@@ -114,6 +114,11 @@
   function revealStaticFallback() {
     d.classList.remove("site-preloader-pending", "home-opening-intro-pending");
     if (document.body) document.body.classList.add("is-ready");
+    // Even if the main bundle is unavailable, the static page keeps its photos.
+    document.querySelectorAll("img[data-gallery-src]").forEach(function (image) {
+      image.src = image.getAttribute("data-gallery-src");
+      image.removeAttribute("data-gallery-src");
+    });
     var pre = document.getElementById("site-preloader");
     if (pre) pre.remove();
   }
