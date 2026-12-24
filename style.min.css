@@ -279,3 +279,25 @@ dialog.project-film{position:fixed;inset:0;margin:auto;padding:0;width:min(92vw,
   }
   .selection-card--home .selection-card__desc { display: none; }
 }
+
+/* Match the type to both the space beside the photograph and the height of each row. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .selection-cards {
+    --selection-card-title-size: min(6.32vw, 4.65svh);
+    --selection-card-desc-size: clamp(12px, min(3.35vw, 2.25svh), 19px);
+    row-gap: min(var(--grid-gap), 3svh);
+    padding-top: min(var(--grid-padding), 6svh);
+  }
+  .selection-card__panel { padding: min(5.35vw, 2.8svh) 5vw; }
+  .selection-card__title { white-space: nowrap; letter-spacing: -.025em; }
+  .selection-card__desc { max-width: 100%; font-size: var(--selection-card-desc-size); line-height: 1.25; }
+}
+@media (min-width: 651px) {
+  .selection-card__panel { container-type: inline-size; }
+  .selection-card__title { font-size: min(var(--selection-card-title-size), 9.5cqi); white-space: nowrap; }
+  .selection-card__desc { max-width: 100%; line-height: 1.26; padding-right: .4em; }
+}
+@media (min-width: 651px) and (max-width: 1024px) {
+  .selection-card__desc { font-size: clamp(12px, 1.45svh, 15px); }
+  .selection-card__panel { padding: min(1.7svh, 2.1vw); }
+}
