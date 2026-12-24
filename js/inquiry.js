@@ -25,6 +25,11 @@
       const field=form.elements.namedItem(key)
       if(!field||field.disabled)continue
       const value=(field.tagName==='SELECT'?field.selectedOptions[0]?.textContent:field.value)?.trim()||''
+      if(key==='phone'&&(!/^\+?[\d ().-]+$/.test(value)||value.replace(/\D/g,'').length<6)){
+        status.textContent='Please enter a complete phone number.'
+        field.focus()
+        return
+      }
       if(field.required&&!field.value.trim()||value.length>limits[key]||key!=='message'&&/[\r\n]/.test(value)){
         field.focus()
         status.textContent='Please check this field before sending.'
