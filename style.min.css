@@ -241,11 +241,13 @@ dialog.project-film{position:fixed;inset:0;margin:auto;padding:0;width:min(92vw,
   .contact-hero .site-nav header.logo img.navy-stack {width:min(40.46vw,44svh)}
 }
 
-/* Keep the embedded viewer's bottom controls below the visible frame. */
-.asia-tour{position:relative;width:100%;height:min(76svh,68vw);padding:0;overflow:hidden;background:var(--category-color)}
-.asia-tour iframe{position:absolute;top:0;left:0;display:block;width:100%;max-height:none;height:calc(100% + 72px);border:0}
+/* The tour's own title drifts off the right edge on high-density screens.
+   Keep the same name centered without blocking any gestures on the scene. */
+.asia-tour{--tour-title:44px;--tour-tools:72px;position:relative;width:100%;height:min(76svh,68vw);padding:0;overflow:hidden;background:var(--category-color)}
+.asia-tour iframe{position:absolute;top:calc(-1 * var(--tour-title));left:0;display:block;width:100%;max-height:none;height:calc(100% + var(--tour-title) + var(--tour-tools));border:0}
+.asia-tour>span{position:absolute;inset:0 0 auto;pointer-events:none;user-select:none;text-align:center;padding:clamp(13px,2vh,22px) 12px 32px;font:500 clamp(15px,2.4vw,20px)/1.25 "Google Sans",sans-serif;letter-spacing:-.02em;color:white;text-shadow:0 1px 5px #0009;background:linear-gradient(#0005,transparent)}
 @media(orientation:portrait){.asia-tour{height:68svh}}
-@media(pointer:coarse){.asia-tour iframe{height:calc(100% + 88px)}}
+@media(pointer:coarse){.asia-tour{--tour-tools:88px}}
 /* Keep the upper terraces in frame when the hero expands in portrait. */
 .category-next__viewport img[src$="sha-0.webp"],.category-next-flight img[src$="sha-0.webp"],.hero-visual img[src$="sha-resort-hd.jpg"]{object-position:82% 50% !important}
 .category-parallax__viewport img[src$="sha-villa-hd.jpg"]{object-position:45% 50% !important}
